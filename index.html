@@ -3,104 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5f0">
-  <meta name="description" content="KeenApps makes simple, thoughtful apps for everyday life.">
-  <title>KeenApps — Simple apps. Thoughtfully built.</title>
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="KeenApps makes useful, thoughtfully designed apps for Windows and Android, with a focus on clarity, privacy, and user control.">
+  <title>KeenApps — Simple, useful apps</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="wrap topbar">
-    <a class="brand" href="#top" aria-label="KeenApps home"><img class="brand-logo" src="images/keenapps_logo.png" alt=""></a>
-    <nav aria-label="Main navigation">
-      <a href="#apps">Apps</a>
-      <a href="#approach">About KeenApps</a>
-      <a class="nav-cta" href="#apps">Explore the collection <span aria-hidden="true">↓</span></a>
-    </nav>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="KeenApps home"><span class="mark">k</span> KeenApps</a>
+    <nav aria-label="Main navigation"><a href="#apps">Apps</a><a href="#about">About</a><a class="coffee-link" href="https://www.buymeacoffee.com/KeenApps" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a></nav>
   </header>
-
   <main id="top">
-    <section class="wrap hero" aria-labelledby="hero-title">
-      <div>
-        <div class="eyebrow">Meet KeenApps</div>
-        <h1 id="hero-title">Simple apps.<br><em>Thoughtfully built.</em></h1>
-        <p class="hero-copy">Useful little tools for the things you do every day. Made with care, designed to feel clear, and guided by respect for the people who use them.</p>
-        <div class="hero-actions">
-          <a class="button" href="#apps">Explore our apps <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="#approach">A little about how KeenApps builds <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="hero-art" aria-label="Illustration of a simple password manager interface">
-        <div class="orbit" aria-hidden="true"></div><div class="sun" aria-hidden="true"></div>
-        <div class="app-window" aria-hidden="true">
-          <div class="window-top"><div class="window-title"><span class="mini-mark">k</span> A little more organized</div><span class="dots">•••</span></div>
-          <div class="vault-label">Your tools, at a glance</div>
-          <div class="vault-row"><div class="vault-left"><span class="app-icon">K</span><span class="app-name">KeenPassword Vault<span class="app-sub">Windows</span></span></div><span class="row-action">↗</span></div>
-          <div class="vault-row"><div class="vault-left"><span class="app-icon">P</span><span class="app-name">Password Keeper<span class="app-sub">Android</span></span></div><span class="row-action">↗</span></div>
-          <div class="vault-row"><div class="vault-left"><span class="app-icon">↔</span><span class="app-name">KM = Miles<span class="app-sub">Android</span></span></div><span class="row-action">↗</span></div>
-        </div>
-        <div class="privacy-note"><span>✳</span> Thoughtful by design</div>
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy"><p class="eyebrow">Independent apps for everyday life</p><h1 id="intro-title">Simple tools.<br><span>Thoughtfully made.</span></h1><p class="lead">KeenApps creates focused apps that make everyday tasks feel a little easier. Clear, useful experiences come first—with privacy and user control in mind.</p><a class="button" href="#apps">Explore the apps <span aria-hidden="true">↓</span></a></div>
+      <aside class="note" aria-label="KeenApps principles"><span class="note-icon">✳</span><strong>Useful by design</strong><span>Made with care.<br>Built to stay out of your way.</span></aside>
+    </section>
+    <section class="apps-section" id="apps" aria-labelledby="apps-title">
+      <div class="section-heading"><div><p class="eyebrow">The collection</p><h2 id="apps-title">Find your next useful app.</h2></div><p>Tools for Windows and Android, each focused on doing one job well.</p></div>
+      <div class="app-grid">
+        <article class="app-card"><div class="card-meta"><span class="app-icon violet">K</span><span class="platform">Windows</span></div><h3>KeenPassword Vault</h3><p>A privacy-first password manager for Windows. Your encrypted vault stays on your device and works offline, giving you control of your credentials.</p><a class="store-link" href="https://apps.microsoft.com/detail/9NBSHVGTKBZ4" target="_blank" rel="noopener noreferrer">Get it from Microsoft Store <span aria-hidden="true">↗</span></a></article>
+        <article class="app-card"><div class="card-meta"><span class="app-icon blue">P</span><span class="platform">Android</span></div><h3>Password Keeper</h3><p>Keep passwords in a locally encrypted vault on your Android device. No cloud account or subscription required.</p><a class="store-link" href="https://play.google.com/store/apps/details?id=com.keenapps.passwordkeeper" target="_blank" rel="noopener noreferrer">Get it on Google Play <span aria-hidden="true">↗</span></a></article>
+        <article class="app-card"><div class="card-meta"><span class="app-icon amber">N</span><span class="platform">Windows</span></div><h3>KeenPassword Notes</h3><p>A separate Windows app for private notes and checklists, with encrypted local storage to keep your information on your device.</p><span class="store-note">Windows app</span></article>
+        <article class="app-card"><div class="card-meta"><span class="app-icon green">✓</span><span class="platform">Android</span></div><h3>CheckNotes</h3><p>A quick notes and checklist app with quantity counters and custom categories. Your notes stay locally on your device—no account needed.</p><a class="store-link" href="https://play.google.com/store/apps/details?id=com.keenapps.checknotes.free" target="_blank" rel="noopener noreferrer">Get it on Google Play <span aria-hidden="true">↗</span></a></article>
+        <article class="app-card"><div class="card-meta"><span class="app-icon coral">↔</span><span class="platform">Android</span></div><h3>KM = Miles</h3><p>Convert kilometers and miles instantly in either direction. Includes rounding options, saved lists, and dark mode.</p><a class="store-link" href="https://play.google.com/store/apps/details?id=com.keenapps.kilometersandmilesconverter" target="_blank" rel="noopener noreferrer">Get it on Google Play <span aria-hidden="true">↗</span></a></article>
       </div>
     </section>
-
-    <div class="intro-strip"><div class="wrap strip-inner"><span class="strip-item"><i class="strip-dot"></i> Made with care</span><span class="strip-item"><i class="strip-dot"></i> Clear by design</span><span class="strip-item"><i class="strip-dot"></i> Privacy-minded</span></div></div>
-
-    <section class="wrap products" id="apps" aria-labelledby="apps-title">
-      <div class="section-head">
-        <div><div class="eyebrow">The app shelf</div><h2 id="apps-title">A useful thing<br>for the task at hand.</h2></div>
-        <p class="section-note">A growing collection of independent apps. Each one has its own purpose and story.</p>
-      </div>
-      <div class="product-grid">
-        <article class="product-card">
-          <div class="card-top"><span class="product-symbol">K</span><span class="platform">Windows</span></div>
-          <h3>KeenPassword Vault</h3>
-          <p>KeenPassword Vault is a privacy-first password manager for Windows that keeps your encrypted vault completely offline on your device.</p>
-          <div class="card-bottom"><span class="category">Password manager</span><a class="card-arrow" href="https://keenpasswordvault.com" aria-label="Visit KeenPassword Vault website">↗</a></div>
-        </article>
-        <article class="product-card">
-          <div class="card-top"><span class="product-symbol">P</span><span class="platform">Android</span></div>
-          <h3>Password Keeper</h3>
-          <p>Your passwords, entirely under your control. Password Keeper stores your credentials in a locally encrypted vault on your Android device with no cloud accounts or subscriptions required.</p>
-          <div class="card-bottom"><span class="category">Password manager</span><span class="category">KeenApps</span><a class="card-arrow" href="https://play.google.com/store/apps/details?id=com.keenapps.passwordkeeper" aria-label="Get Password Keeper on Google Play">↗</a></div>
-        </article>
-        <article class="product-card muted">
-          <div class="card-top"><span class="product-symbol">N</span><span class="platform">Windows</span></div>
-          <h3>KeenPassword Notes</h3>
-          <p>A secure, privacy-focused notes and checklist app that keeps your personal information protected with encrypted local storage. Organize your notes and lists without cloud services or subscriptions.</p>
-          <div class="card-bottom"><span class="category">Notes and Checklists</span><a class="card-arrow" href="https://play.google.com/store/apps/details?id=com.keenapps.checknotes.free" aria-label="Get CheckNotes on Google Play">↗</a></div>
-        </article>
-        <article class="product-card muted">
-          <div class="card-top"><span class="product-symbol">C</span><span class="platform">Android</span></div>
-          <h3>CheckNotes</h3>
-          <p>CheckNotes is a fast, distraction-free note and checklist app designed to keep you organized. Create notes, build checklists with quantity counters, and customize categories—all stored 100% locally on your device with no accounts, cloud tracking, or subscriptions required.</p>
-          <div class="card-bottom"><span class="category">Notes and Checklists</span><a class="card-arrow" href="https://play.google.com/store/apps/details?id=com.keenapps.checknotes.free" aria-label="Get CheckNotes on Google Play">↗</a></div>
-        </article>
-        <article class="product-card muted">
-          <div class="card-top"><span class="product-symbol">↔</span><span class="platform">Android</span></div>
-          <h3>KM = Miles</h3>
-          <p>Kilometers & Miles Converter A fast, lightweight, and intuitive Android app for seamless distance conversion. Features instant bi-directional conversion, custom rounding options, saved lists, and a sleek Material 3 interface with dark mode support.</p>
-          <div class="card-bottom"><span class="category">Unit Converter</span><a class="card-arrow" href="https://play.google.com/store/apps/details?id=com.keenapps.kilometersandmilesconverter" aria-label="Get KM = Miles on Google Play">↗</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="values" id="approach" aria-labelledby="approach-title">
-      <div class="wrap values-grid">
-        <div><div class="eyebrow">Our approach</div><h2 id="approach-title">Make the useful feel simple.</h2></div>
-        <div class="values-copy">Good software should help without getting in the way. KeenApps aims for thoughtful details, straightforward experiences, and a light footprint—so each app can focus on doing its job well.
-          <div class="value-points"><div class="value-point"><strong>Clarity first</strong><span>Keep interfaces and explanations easy to understand.</span></div><div class="value-point"><strong>Respect the user</strong><span>Consider privacy and user control in product decisions.</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap closing" aria-labelledby="closing-title">
-      <div><div class="eyebrow">Explore KeenApps</div><h2 id="closing-title">Find a tool for the task at hand.</h2><p>Browse the KeenApps collection to find a useful tool for your day. App guides and instructions can be added as each product’s details are ready.</p></div>
-      <div class="closing-actions">
-        <a class="button" href="#apps">Browse all apps <span aria-hidden="true">↑</span></a>
-        <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="KeenApps" data-color="#FFDD00" data-emoji="" data-font="Lato" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff"></script>
-      </div>
-    </section>
+    <section class="about" id="about" aria-labelledby="about-title"><div><p class="eyebrow">A little about us</p><h2 id="about-title">Small tools, made with care.</h2></div><p>KeenApps is an independent app studio focused on practical software that respects your time and your data. We value clear design, local-first experiences, and avoiding unnecessary services or distractions.</p><a class="button coffee-button" href="https://www.buymeacoffee.com/KeenApps" target="_blank" rel="noopener noreferrer">☕ Buy Me a Coffee</a></section>
   </main>
-
-  <footer><div class="wrap footer-inner"><span class="footer-brand">KeenApps <span class="footer-tagline">· Simple apps. Thoughtfully built.</span></span><span>© <span id="year">2026</span> KeenApps</span><a class="footer-link" href="#apps">Explore the app collection ↑</a></div></footer>
+  <footer><a class="wordmark" href="#top"><span class="mark">k</span> KeenApps</a><span>Simple apps. Thoughtfully made.</span><a href="#apps">Back to apps ↑</a></footer>
 </body>
 </html>
