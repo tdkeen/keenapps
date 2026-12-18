@@ -10,6 +10,8 @@ a{color:inherit}
     height: 32px;
     object-fit: contain;
 }
+.app-resource-links { display:flex; gap:16px; margin-top:7px; }
+.app-resource-links .privacy-link { margin-top:0; }
 .privacy-link {
   margin-top: 7px;
   color: #687572;

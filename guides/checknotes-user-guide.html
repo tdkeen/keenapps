@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A beginner-friendly user guide for CheckNotes by KeenApps. Learn how to create notes and checklists, organize information, search, customize the app, and protect your data with backups.">
+<title>CheckNotes User Guide | KeenApps</title>
+<style>
+:root {
+  --ink:#202b3a; --muted:#64748b; --brand:#245b9e; --brand-dark:#173f70;
+  --brand-soft:#eaf2fb; --line:#dce4ed; --paper:#fff; --page:#f4f7fb;
+  --tip:#edf7f2; --tip-line:#9ac9ad; --warning:#fff7e8; --warning-line:#e7bd6c;
+  --shadow:0 10px 30px rgba(28,48,75,.07); --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{background:linear-gradient(120deg,#173f70,#2b6eae);color:#fff;padding:18px 24px}
+.header-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:1.2rem;font-weight:800;letter-spacing:.04em;color:#fff}
+.brand small{display:block;font-size:.72rem;font-weight:500;letter-spacing:.13em;opacity:.8}
+.header-link{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:7px 14px;font-size:.9rem}
+.hero{background:linear-gradient(120deg,#173f70,#2b6eae);color:#fff;padding:52px 24px 62px}
+.hero-inner{max-width:1180px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800;opacity:.8}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.12;margin:10px 0 14px}
+.hero p{max-width:720px;font-size:1.12rem;opacity:.92;margin:0}
+.hero-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.hero-pills span{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px;font-size:.86rem}
+.layout{max-width:1180px;margin:34px auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.sidebar{position:sticky;top:20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.sidebar h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 12px}
+.sidebar a{display:block;padding:7px 10px;border-radius:9px;color:#334155;font-size:.92rem}
+.sidebar a:hover{background:var(--brand-soft);text-decoration:none;color:var(--brand-dark)}
+.content{min-width:0}
+.intro-card,.guide-section{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.intro-card{padding:24px 28px;margin-bottom:22px}
+.intro-card h2{margin:0 0 8px;font-size:1.35rem}
+.guide-section{padding:30px;margin-bottom:22px}
+.section-kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:.13em;color:var(--brand);font-weight:800}
+h2{line-height:1.25}
+.guide-section h2{font-size:1.75rem;margin:5px 0 12px}
+.guide-section h3{font-size:1.12rem;margin:24px 0 7px}
+p{margin:9px 0 14px}
+ul,ol{padding-left:1.35rem}
+li{margin:6px 0}
+.muted{color:var(--muted)}
+.callout{padding:14px 17px;border-left:4px solid var(--brand);background:var(--brand-soft);border-radius:10px;margin:18px 0}
+.callout.tip{background:var(--tip);border-color:var(--tip-line)}
+.callout.warning{background:var(--warning);border-color:var(--warning-line)}
+.screenshot{border:2px dashed #91a9c4;background:linear-gradient(135deg,#f7faff,#edf3fa);border-radius:14px;padding:22px;margin:20px 0;text-align:center;color:#43566e}
+.screenshot .screen-icon{font-size:1.7rem;display:block;margin-bottom:5px}
+.screenshot strong{display:block;color:#294b70;font-size:1rem}
+.screenshot span{display:block;font-size:.9rem;margin-top:4px}
+.screenshot code{display:inline-block;margin-top:9px;padding:4px 8px;border-radius:6px;background:#e0eaf5;color:#36516f;font-size:.78rem}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mini-card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fbfcfe}
+.mini-card h3{margin:0 0 5px}
+.step-list{counter-reset:steps;list-style:none;padding:0}
+.step-list li{counter-increment:steps;position:relative;padding-left:42px;margin:13px 0}
+.step-list li:before{content:counter(steps);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-dark);font-weight:800;font-size:.88rem}
+kbd,.ui-label{display:inline-block;background:#edf1f6;border:1px solid #d9e1ea;border-radius:6px;padding:1px 6px;font-size:.88em;color:#26384c}
+.footer{max-width:1180px;margin:0 auto 40px;padding:0 20px;color:var(--muted);font-size:.9rem}
+.back-top{display:inline-block;margin-top:10px;font-size:.9rem}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.sidebar nav{columns:2}.sidebar a{break-inside:avoid}.two-col{grid-template-columns:1fr}}
+@media(max-width:520px){.hero{padding:38px 20px 44px}.layout{padding:0 12px;margin:18px auto}.guide-section{padding:22px 18px}.intro-card{padding:20px}.sidebar nav{columns:1}.header-inner{align-items:flex-start}.header-link{font-size:.8rem}.site-header{padding:15px 18px}}
+@media print{body{background:#fff}.site-header,.sidebar,.header-link{display:none}.hero{padding:24px;background:#fff;color:#172b45}.layout{display:block;margin:0;padding:0}.intro-card,.guide-section{box-shadow:none;break-inside:avoid}.screenshot{background:#fff}.footer{margin-top:20px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="KeenApps home">KeenApps<small>INDEPENDENT SOFTWARE</small></a>
+    <a class="header-link" href="../">KeenApps Home</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">KeenApps · Help &amp; Support</div>
+    <h1>CheckNotes User Guide</h1>
+    <p>A practical guide to creating notes, building checklists, keeping information organized, and making CheckNotes work the way you like.</p>
+    <div class="hero-pills"><span>Simple notes</span><span>Flexible checklists</span><span>Categories</span><span>Local backups</span></div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>In this guide</h2>
+    <nav>
+      <a href="#getting-started">Getting started</a>
+      <a href="#main-screen">The main screen</a>
+      <a href="#notes">Creating and editing notes</a>
+      <a href="#checklists">Creating checklists</a>
+      <a href="#checklist-tools">Checklist tools</a>
+      <a href="#categories">Categories</a>
+      <a href="#search">Searching</a>
+      <a href="#selection">Selecting several items</a>
+      <a href="#sorting">Sorting and arranging</a>
+      <a href="#appearance">Appearance and settings</a>
+      <a href="#backup">Backup and restore</a>
+      <a href="#sharing">Sharing</a>
+      <a href="#privacy">Privacy and data</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <div class="intro-card">
+      <h2>Welcome to CheckNotes</h2>
+      <p>CheckNotes lets you keep ordinary text notes and interactive checklists together in one place. Use notes for information you want to save, and checklists for tasks, shopping, packing, or anything you want to keep track of.</p>
+      <p>This guide describes the public <strong>CheckNotes</strong> app. It is written for first-time users and covers the features available in that version.</p>
+      <div class="callout tip"><strong>First tip:</strong> You can start simply. Tap the plus button on the main screen, choose <span class="ui-label">Note</span> or <span class="ui-label">Checklist</span>, and give your new item a title.</div>
+    </div>
+
+    <section class="guide-section" id="getting-started">
+      <div class="section-kicker">01 · Start here</div>
+      <h2>Getting started</h2>
+      <p>When you open CheckNotes, you arrive at the main screen. Your saved notes and checklists appear in a list. If this is your first time using the app, the list will be empty.</p>
+      <ol class="step-list">
+        <li>Open CheckNotes.</li>
+        <li>Tap the round <strong>+</strong> button near the bottom of the screen.</li>
+        <li>Choose <strong>Note</strong> to write something, or <strong>Checklist</strong> to create a list of items you can check off.</li>
+        <li>Enter a title and begin adding your information.</li>
+      </ol>
+    <div class="screenshot">
+    <img src="../images/guide-main-screen.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+
+    </section>
+
+    <section class="guide-section" id="main-screen">
+      <div class="section-kicker">02 · Navigation</div>
+      <h2>Understanding the main screen</h2>
+      <p>The main screen is where you find and organize everything you have saved.</p>
+      <ul>
+        <li><strong>Category selector:</strong> Choose which group of notes and checklists to display. <em>All Items</em> shows everything. <em>General</em> is the default category for items that are not assigned to another category.</li>
+        <li><strong>Search field:</strong> Find an item by its title or search its contents.</li>
+        <li><strong>Sort button:</strong> Change the order in which items are displayed.</li>
+        <li><strong>Item list:</strong> Tap a note or checklist to open it. Each row also has a three-dot menu for additional actions.</li>
+        <li><strong>Plus button:</strong> Start creating a note or checklist.</li>
+        <li><strong>Top bar:</strong> Open category management or app settings.</li>
+      </ul>
+      <p>At the bottom of the screen, CheckNotes displays the number of items. When the list is long enough, scroll arrows can help you move to the top or bottom quickly.</p>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Main screen with callouts</strong>
+        <span>Capture the main screen and add numbered callouts for the category selector, search, sort, item menu, settings, category management, and + button.</span>
+        <code>Suggested filename: guide-main-screen-labels.png</code>
+      </div> -->
+      <div class="screenshot">
+    <img src="../images/guide-main-screen-labels.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    </section>
+
+    <section class="guide-section" id="notes">
+      <div class="section-kicker">03 · Notes</div>
+      <h2>Creating and editing a note</h2>
+      <p>A note is for information you want to write and keep, such as reminders, ideas, instructions, or reference information.</p>
+      <h3>Create a note</h3>
+      <ol class="step-list">
+        <li>On the main screen, tap the <strong>+</strong> button.</li>
+        <li>Choose <strong>Note</strong>.</li>
+        <li>Enter a title in the title field.</li>
+        <li>Choose a category if you want the note filed somewhere other than General.</li>
+        <li>Tap in the large text area and enter your note.</li>
+        <li>Use the back arrow when you are finished. CheckNotes saves your changes as you work and when you leave the editing screen.</li>
+      </ol>
+      <h3>Edit an existing note</h3>
+      <p>Tap the note on the main screen. You can change its title, category, or text. Use the back arrow to return to the list.</p>
+      <h3>Note editing tools</h3>
+      <ul>
+        <li><strong>Undo and Redo:</strong> Reverse or reapply recent text changes while editing.</li>
+        <li><strong>Read only:</strong> Turn this on to prevent accidental edits to the note text. Turn it off when you want to make changes again.</li>
+        <li><strong>Text size:</strong> Open the three-dot menu in the editing toolbar and choose <strong>Adjust font size</strong>. Several sizes are available.</li>
+        <li><strong>Paste at top / Paste at bottom:</strong> Insert the current clipboard text at the beginning or end of the note.</li>
+        <li><strong>Copy text:</strong> Copy the note's text to the clipboard.</li>
+        <li><strong>Character count:</strong> The editing toolbar displays a count for the note text.</li>
+      </ul>
+      <p>The top bar also provides a screen-lock toggle, a share action, and a delete action. Deleting a note requires confirmation.</p>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Note editing screen</strong>
+        <span>Show a sample note with its title, category selector, body text, and editing toolbar. A second image could show the toolbar's three-dot menu and font-size choices.</span>
+        <code>Suggested filename: guide-edit-note.png</code>
+      </div> -->
+        <div class="screenshot">
+    <img src="../images/guide-edit-note.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    </section>
+
+    <section class="guide-section" id="checklists">
+      <div class="section-kicker">04 · Checklists</div>
+      <h2>Creating and using a checklist</h2>
+      <p>Use a checklist when you want to keep track of individual items and mark them as completed.</p>
+      <h3>Create a checklist</h3>
+      <ol class="step-list">
+        <li>Tap the <strong>+</strong> button on the main screen.</li>
+        <li>Choose <strong>Checklist</strong>.</li>
+        <li>Enter a title for the checklist and choose a category if needed.</li>
+        <li>Tap <strong>Add Item</strong>, enter an item, and add it to the list.</li>
+        <li>Repeat for each item you want to include.</li>
+        <li>Tap an item's checkbox when it is completed.</li>
+        <li>Use the back arrow to return to the main screen.</li>
+      </ol>
+      <h3>Change an item</h3>
+      <p>Tap an item's text to edit it. Use the item's three-dot menu for additional actions, including copying its text, changing its position, or deleting it.</p>
+      <div class="callout tip"><strong>Helpful idea:</strong> Checklists work well for shopping lists, packing lists, household tasks, project steps, and recurring reminders.</div>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Checklist with items</strong>
+        <span>Show a checklist with several items, a mixture of checked and unchecked items, and the Add Item control.</span>
+        <code>Suggested filename: guide-checklist.png</code>
+      </div> -->
+            <div class="screenshot">
+    <img src="../images/guide-checklist.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    </section>
+
+    <section class="guide-section" id="checklist-tools">
+      <div class="section-kicker">05 · Checklist controls</div>
+      <h2>Checklist tools and options</h2>
+      <p>The checklist toolbar provides shortcuts for managing the list as a whole. The item menu provides actions for an individual item.</p>
+      <div class="two-col">
+        <div class="mini-card"><h3>Check all / Uncheck all</h3><p>Mark every item as checked, or clear all the checkmarks.</p></div>
+        <div class="mini-card"><h3>Delete checked</h3><p>Remove items that have already been checked. Confirm the deletion when prompted.</p></div>
+        <div class="mini-card"><h3>Move checked</h3><p>Move checked items to the top or bottom of the checklist to group completed and remaining tasks.</p></div>
+        <div class="mini-card"><h3>Show / Hide quantities</h3><p>Show or hide quantity values for checklist items. Where a quantity is shown, use its quantity control to adjust the number.</p></div>
+        <div class="mini-card"><h3>Sort items</h3><p>Choose an available sort order for the checklist items.</p></div>
+        <div class="mini-card"><h3>Adjust text size</h3><p>Choose a more comfortable checklist text size from the toolbar options.</p></div>
+      </div>
+      <h3>Move an individual item</h3>
+      <p>Tap the item's three-dot menu and choose <strong>Move Up</strong>, <strong>Move Down</strong>, <strong>Move to Top</strong>, or <strong>Move to Bottom</strong>. Options that cannot be used for the item's current position are disabled.</p>
+      <h3>Copy items to another checklist</h3>
+      <p>When editing a checklist, use the option to copy checked items to an existing checklist, or create a new checklist from selected items. When creating a new checklist, you can choose whether to include checked items, unchecked items, or both, and enter a name for the new checklist.</p>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Checklist toolbar and item menu</strong>
+        <span>Capture the toolbar with its checked/total count and the options menu. If space allows, add a second image showing the individual item's three-dot menu.</span>
+        <code>Suggested filename: guide-checklist-tools.png</code>
+      </div> -->
+      <div class="screenshot">
+    <img src="../images/guide-checklist-tools.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Create checklist from selected items</strong>
+        <span>Show the dialog with the checklist name and the Checked / Unchecked inclusion choices.</span>
+        <code>Suggested filename: guide-create-from-items.png</code>
+      </div> -->
+      <div class="screenshot">
+    <img src="../images/guide-create-from-items.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    </section>
+
+    <section class="guide-section" id="categories">
+      <div class="section-kicker">06 · Organization</div>
+      <h2>Using categories</h2>
+      <p>Categories help keep your notes and checklists organized. For example, you could create categories such as Personal, Work, Home, or Shopping.</p>
+      <h3>Choose a category for an item</h3>
+      <p>When creating or editing a note or checklist, tap the <strong>Category</strong> selector and choose the category you want.</p>
+      <h3>Create and manage categories</h3>
+      <ol class="step-list">
+        <li>From the main screen, tap the category-management button in the top bar.</li>
+        <li>Choose the option to add a category.</li>
+        <li>Enter a name and confirm.</li>
+        <li>To change an existing category, use its rename option.</li>
+        <li>To remove a category, use its delete option and confirm.</li>
+      </ol>
+      <p><strong>All Items</strong> and <strong>General</strong> are built-in categories. All Items is a view of everything; General is the default category. These built-in categories cannot be renamed or deleted.</p>
+      <div class="callout warning"><strong>When deleting a category:</strong> Notes and checklists in that category are moved to General; deleting the category does not delete those items.</div>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Category selector and category manager</strong>
+        <span>Show the category dropdown, then capture the Manage Categories sheet with category names and their item counts.</span>
+        <code>Suggested filename: guide-categories.png</code>
+      </div> -->
+      <div class="screenshot">
+    <img src="../images/guide-categories.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    <div class="screenshot">
+    <img src="../images/guide-manage-categories.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    </section>
+
+    <section class="guide-section" id="search">
+      <div class="section-kicker">07 · Find information</div>
+      <h2>Searching your notes and checklists</h2>
+      <p>Use the search field on the main screen to find something you have saved. Search can be limited to titles or expanded to the contents of your items.</p>
+      <ul>
+        <li><strong>Titles:</strong> Search only the titles of notes and checklists.</li>
+        <li><strong>Everything:</strong> Search titles and the contents of notes and checklist items.</li>
+      </ul>
+      <p>Use the search-mode button in the search field to switch between these two modes. Search results are limited to the category currently selected. Choose <strong>All Items</strong> if you want to search across all categories.</p>
+      <p>Tap the clear button in the search field to remove the search text and return to the full list.</p>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Search modes</strong>
+        <span>Capture the search field in Titles mode and Everything mode. Ideally, use an example where a word appears in the note body but not in its title, to demonstrate the difference.</span>
+        <code>Suggested filename: guide-search.png</code>
+      </div> -->
+      <div class="screenshot">
+    <img src="../images/guide-search.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    <div class="screenshot">
+    <img src="../images/guide-search-everything.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    </section>
+
+    <section class="guide-section" id="selection">
+      <div class="section-kicker">08 · Work with multiple items</div>
+      <h2>Selecting several notes or checklists</h2>
+      <p>You can select more than one item on the main screen to perform an action on the group.</p>
+      <ol class="step-list">
+        <li>Touch and hold a note or checklist row to enter selection mode.</li>
+        <li>Tap the other rows you want to include.</li>
+        <li>Use the selection toolbar to choose an action.</li>
+      </ol>
+      <p>The selection toolbar includes options to select or deselect all visible results, move selected items to a category, move them to the top or bottom, share them, or delete them.</p>
+      <p>When you are finished, use the close button to leave selection mode.</p>
+      <div class="callout warning">Deleting selected items is permanent. Check the selected count before confirming a deletion.</div>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Selection mode</strong>
+        <span>Show multiple selected rows and the selection toolbar, with its move, share, and delete actions visible.</span>
+        <code>Suggested filename: guide-selection-mode.png</code>
+      </div> -->
+          <div class="screenshot">
+    <img src="../images/guide-selection-mode.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    </section>
+
+    <section class="guide-section" id="sorting">
+      <div class="section-kicker">09 · List order</div>
+      <h2>Sorting and arranging your items</h2>
+      <p>Tap the sort button beside the search field to choose how notes and checklists appear on the main screen.</p>
+      <p>Available sort orders include:</p>
+      <ul>
+        <li>Newest to Oldest</li>
+        <li>Oldest to Newest</li>
+        <li>A to Z</li>
+        <li>Z to A</li>
+      </ul>
+      <p>Choose whether the sort should apply to the current category or to all categories.</p>
+      <p>You can also arrange items manually. Open an item's three-dot menu and choose <strong>Move Up</strong>, <strong>Move Down</strong>, <strong>Move to Top</strong>, or <strong>Move to Bottom</strong>. In selection mode, you can move a group of selected items together.</p>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Sort options</strong>
+        <span>Capture the Sort Options sheet, including the current-category / all-categories choice and the four sort orders.</span>
+        <code>Suggested filename: guide-sort-options.png</code>
+      </div> -->
+      <div class="screenshot">
+    <img src="../images/guide-sort-options.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    </section>
+
+    <section class="guide-section" id="appearance">
+      <div class="section-kicker">10 · Make it yours</div>
+      <h2>Appearance and app settings</h2>
+      <p>Tap the settings button in the main screen's top bar to open Settings.</p>
+      <h3>Appearance</h3>
+      <ul>
+        <li><strong>Theme:</strong> Choose a color theme. Available choices include Blue, Rose Pink, Teal, Green, and Purple.</li>
+        <li><strong>Dark Mode:</strong> Turn on a darker appearance or turn it off to use the light appearance.</li>
+        <li><strong>24-Hour Time:</strong> Choose a 24-hour clock instead of AM/PM for displayed times.</li>
+      </ul>
+      <h3>Language</h3>
+      <p>On supported Android versions (Android 13 and later), Language Preferences lets you choose the language used by the app or follow the system default. The available translations include English, German, Spanish, French, Italian, Dutch, Polish, and Portuguese (Brazil and Portugal).</p>
+      <h3>Other settings</h3>
+      <ul>
+        <li><strong>Swipe to Delete:</strong> When enabled, swiping an item deletes it. When disabled, swiping moves the item instead.</li>
+        <li><strong>About:</strong> View app and version information.</li>
+        <li><strong>Privacy Policy:</strong> Read information about how app data is handled.</li>
+      </ul>
+      <p>Settings also contains Backup / Restore and Clear Application. These options are explained in the next section.</p>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Settings screen</strong>
+        <span>Capture the full Settings sheet. If the screen is too tall, use separate images for Language / Appearance and Advanced / About.</span>
+        <code>Suggested filename: guide-settings.png</code>
+      </div> -->
+            <div class="screenshot">
+    <img src="../images/guide-settings.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Theme selection</strong>
+        <span>Show the theme choices and the Dark Mode setting.</span>
+        <code>Suggested filename: guide-themes.png</code>
+      </div> -->
+      <div class="screenshot">
+    <img src="../images/guide-themes.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    </section>
+
+    <section class="guide-section" id="backup">
+      <div class="section-kicker">11 · Protect your information</div>
+      <h2>Backing up and restoring your data</h2>
+      <p>CheckNotes includes backup options so you can save your notes, checklists, and categories to a file. It is a good idea to create a backup periodically, especially before changing devices or reinstalling the app.</p>
+      <h3>Open Backup / Restore</h3>
+      <ol class="step-list">
+        <li>Open <strong>Settings</strong>.</li>
+        <li>Choose <strong>Backup &amp; Restore</strong>.</li>
+        <li>Choose the operation you want.</li>
+      </ol>
+      <div class="mini-card">
+        <h3>Create New Backup</h3>
+        <p>Exports your current notes, checklists, and categories into a backup file. Follow the Android file-saving prompt to choose where to save it. Keep the file somewhere you can find later.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Import from Backup File</h3>
+        <p>Adds notes and categories from a saved backup without removing the data already in the app. Use this when you want to bring backed-up items into your current collection.</p>
+      </div>
+      <div class="mini-card">
+        <h3>Restore from File</h3>
+        <p>Replaces the current notes and categories with the contents of the selected backup file.</p>
+      </div>
+      <div class="callout warning"><strong>Important:</strong> Restore from File overwrites your current data. Any notes and checklists created since the backup was made may be lost. Create a fresh backup first if you want to keep your current information. Read the confirmation message carefully before proceeding.</div>
+      <p>The Backup / Restore screen displays the date of the last backup, when one is available.</p>
+      <h3>Clear Application</h3>
+      <p>The Clear Application option in Settings permanently deletes all notes, checklists, and categories from the app. This is different from deleting one item or one category. Use it only if you intend to clear the app's data.</p>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Backup / Restore options</strong>
+        <span>Capture the Backup / Restore sheet showing Create New Backup, Import from Backup File, Restore from File, and the last-backup date.</span>
+        <code>Suggested filename: guide-backup-restore.png</code>
+      </div> -->
+            <div class="screenshot">
+    <img src="../images/guide-backup-restore.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Restore warning</strong>
+        <span>Show the confirmation warning for Restore from File. Make clear in the accompanying page text that restoring replaces current data.</span>
+        <code>Suggested filename: guide-restore-warning.png</code>
+      </div> -->
+      <div class="screenshot">
+    <img src="../images/guide-restore-warning.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    </section>
+
+    <section class="guide-section" id="sharing">
+      <div class="section-kicker">12 · Share information</div>
+      <h2>Sharing notes and checklists</h2>
+      <p>Use the share button in an open note to share that note using an app available on your device.</p>
+      <p>From the main screen, you can also select multiple notes or checklists and use the Share action in the selection toolbar.</p>
+      <p>For a checklist, the sharing options let you choose whether to share checked items or unchecked items. This can be useful when you want to send someone only the remaining tasks, for example.</p>
+      <!-- <div class="screenshot">
+        <span class="screen-icon">▣</span><strong>Screenshot placeholder: Checklist sharing choices</strong>
+        <span>Capture the share choices for checked and unchecked checklist items, if available in the current app flow.</span>
+        <code>Suggested filename: guide-sharing.png</code>
+      </div> -->
+      <div class="screenshot">
+    <img src="../images/guide-sharing.png"
+         alt="CheckNotes main screen showing categories, search, notes, and checklists"
+         style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+    </div>
+    </section>
+
+    <section class="guide-section" id="privacy">
+      <div class="section-kicker">13 · Your information</div>
+      <h2>Privacy and your data</h2>
+      <p>Your notes and checklists are stored by the app on your device. CheckNotes does not require you to create an online account to use its note-taking and checklist features.</p>
+      <p>Use the in-app <strong>Privacy Policy</strong> entry in Settings for the app's full privacy information. For additional protection against losing information, keep a backup file in a safe location that you control.</p>
+      <div class="callout tip"><strong>Good habit:</strong> Back up your information regularly and make sure you know where the backup file is saved.</div>
+    </section>
+
+    <div class="intro-card">
+      <h2>You're ready to use CheckNotes</h2>
+      <p>Start with a few notes and checklists, then use categories and search as your collection grows. You can change the appearance and other preferences at any time from Settings.</p>
+      <p class="muted">This guide covers the public CheckNotes app. App screens and options may change as new versions are released.</p>
+      <a class="back-top" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a>
+    </div>
+  </main>
+</div>
+
+<footer class="footer">
+  <p>CheckNotes is developed by KeenApps. This guide is provided to help users get started and make the most of the app.</p>
+  <p><a href="../">Visit KeenApps</a></p>
+</footer>
+</body>
+</html>
