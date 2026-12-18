@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="CueFit User Guide — learn how to create workouts, configure spoken cues, track runs and walks, row with Bluetooth FTMS, and review workout history.">
+    <title>CueFit User Guide | KeenApps</title>
+    <style>
+        :root {
+            --ink: #202a30;
+            --muted: #65727a;
+            --green: #075d47;
+            --green2: #087653;
+            --mint: #e8f4ef;
+            --mint2: #f3f8f5;
+            --line: #dce5e1;
+            --paper: #fff;
+            --canvas: #f5f8f6;
+            --gold: #d79a35;
+            --blue: #3c4d5a;
+            --shadow: 0 12px 34px rgba(22, 55, 43, .07)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 28px
+        }
+
+        body {
+            margin: 0;
+            background: var(--canvas);
+            color: var(--ink);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.68;
+            font-size: 16px
+        }
+
+        a {
+            color: var(--green);
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        .wrap {
+            width: min(1120px, calc(100% - 40px));
+            margin: auto
+        }
+
+        .site-header {
+            background: #fff;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .header-inner {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--ink);
+            font-weight: 750;
+            letter-spacing: -.03em;
+            font-size: 20px
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--green);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 18px
+        }
+
+        .brand small {
+            display: block;
+            font-size: 10px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 650;
+            line-height: 1.2
+        }
+
+        .header-link {
+            font-size: 14px;
+            font-weight: 650;
+            color: var(--muted)
+        }
+
+        .hero {
+            background: linear-gradient(125deg, #073f32, #075d47 58%, #16805d);
+            color: #fff;
+            padding: 62px 0 58px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(255, 255, 255, .13);
+            border-radius: 50%;
+            right: -120px;
+            top: -210px;
+            box-shadow: 0 0 0 45px rgba(255, 255, 255, .035), 0 0 0 90px rgba(255, 255, 255, .025)
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 760px
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .15em;
+            font-weight: 750;
+            color: #a9d8c5
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 56px);
+            letter-spacing: -.045em;
+            line-height: 1.08;
+            margin: 12px 0 16px
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #e1f0e9;
+            max-width: 680px;
+            margin: 0
+        }
+
+        .hero-pills {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 26px
+        }
+
+        .pill {
+            border: 1px solid rgba(255, 255, 255, .25);
+            background: rgba(255, 255, 255, .09);
+            border-radius: 30px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 650;
+            color: #f1faf5
+        }
+
+        .page {
+            display: grid;
+            grid-template-columns: 250px minmax(0, 1fr);
+            gap: 34px;
+            align-items: start;
+            padding: 38px 0 70px
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 22px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow)
+        }
+
+        .sidebar h2 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: var(--muted);
+            margin: 0 0 12px
+        }
+
+        .sidebar nav {
+            display: grid;
+            gap: 3px
+        }
+
+        .sidebar a {
+            font-size: 13px;
+            color: #53616a;
+            padding: 7px 9px;
+            border-radius: 8px;
+            line-height: 1.4
+        }
+
+        .sidebar a:hover {
+            background: var(--mint);
+            color: var(--green);
+            text-decoration: none
+        }
+
+        .content {
+            min-width: 0
+        }
+
+        .intro-card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px 26px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow)
+        }
+
+        .intro-card strong {
+            color: var(--green)
+        }
+
+        .guide-section {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 0 0 20px;
+            box-shadow: var(--shadow)
+        }
+
+        .section-kicker {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .14em;
+            color: var(--green2);
+            font-weight: 800
+        }
+
+        .guide-section h2 {
+            font-size: 27px;
+            letter-spacing: -.035em;
+            line-height: 1.2;
+            margin: 6px 0 14px
+        }
+
+        .guide-section h3 {
+            font-size: 18px;
+            letter-spacing: -.015em;
+            margin: 25px 0 7px
+        }
+
+        .guide-section p {
+            margin: 8px 0 13px;
+            color: #46545b
+        }
+
+        .guide-section ul,
+        .guide-section ol {
+            padding-left: 22px;
+            color: #46545b
+        }
+
+        .guide-section li {
+            padding: 3px 0
+        }
+
+        .note {
+            border-left: 4px solid var(--green2);
+            background: var(--mint2);
+            padding: 13px 16px;
+            border-radius: 0 10px 10px 0;
+            margin: 18px 0;
+            color: #38534a;
+            font-size: 14px
+        }
+
+        .warning {
+            border-left-color: var(--gold);
+            background: #fff8ec;
+            color: #66502d
+        }
+
+        .steps {
+            counter-reset: step;
+            list-style: none;
+            padding: 0 !important;
+            margin: 14px 0
+        }
+
+        .steps li {
+            counter-increment: step;
+            position: relative;
+            padding: 2px 0 15px 43px
+        }
+
+        .steps li:before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--mint);
+            color: var(--green);
+            font-weight: 800;
+            font-size: 13px
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: 17px 0
+        }
+
+        .feature {
+            border: 1px solid var(--line);
+            background: #fbfdfc;
+            border-radius: 12px;
+            padding: 15px
+        }
+
+        .feature b {
+            display: block;
+            color: var(--green);
+            margin-bottom: 3px
+        }
+
+        .feature span {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+            display: block
+        }
+
+        .shot {
+            margin: 22px 0 25px;
+            border: 1px dashed #9bbcaf;
+            background: #f5faf7;
+            border-radius: 14px;
+            padding: 17px;
+            text-align: center
+        }
+
+        .shot-frame {
+            min-height: 150px;
+            border: 1px dashed #b3c9bd;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #edf5f0, #f8fbf9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            color: #557267
+        }
+
+        .shot-icon {
+            font-size: 26px;
+            display: block;
+            margin-bottom: 7px
+        }
+
+        .shot strong {
+            display: block;
+            color: #315c4a;
+            font-size: 14px
+        }
+
+        .shot p {
+            font-size: 12px;
+            color: #71847b;
+            margin: 4px 0
+        }
+
+        .shot code {
+            font-size: 11px;
+            color: #536b60;
+            background: #e5efe9;
+            padding: 4px 7px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 7px
+        }
+
+        .shot-caption {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 9px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 14px
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top
+        }
+
+        th {
+            background: var(--mint2);
+            color: #315c4a;
+            font-weight: 750
+        }
+
+        td {
+            color: #4b5960
+        }
+
+        .footer {
+            background: #fff;
+            border-top: 1px solid var(--line);
+            padding: 25px 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .footer strong {
+            color: var(--ink)
+        }
+
+        @media(max-width:850px) {
+            .page {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding-top: 22px
+            }
+
+            .sidebar {
+                position: static
+            }
+
+            .sidebar nav {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .hero {
+                padding: 48px 0
+            }
+
+            .guide-section {
+                padding: 24px
+            }
+        }
+
+        @media(max-width:560px) {
+            .wrap {
+                width: min(100% - 28px, 1120px)
+            }
+
+            .header-inner {
+                height: 66px
+            }
+
+            .brand {
+                font-size: 18px
+            }
+
+            .hero {
+                padding: 40px 0
+            }
+
+            .hero p {
+                font-size: 16px
+            }
+
+            .page {
+                padding-bottom: 45px
+            }
+
+            .sidebar nav {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .guide-section {
+                padding: 20px;
+                border-radius: 13px
+            }
+
+            .guide-section h2 {
+                font-size: 24px
+            }
+
+            .intro-card {
+                padding: 19px
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr
+            }
+
+            .shot {
+                padding: 11px
+            }
+
+            .shot-frame {
+                min-height: 125px
+            }
+
+            table {
+                font-size: 12px
+            }
+
+            th,
+            td {
+                padding: 8px 7px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="../index.html"><span class="brand-mark">K</span><span>KeenApps<small>Simple apps.
+                        Thoughtfully built.</small></span></a>
+            <a class="header-link" href="../index.html">← KeenApps website</a>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="wrap hero-inner">
+            <div class="eyebrow">KeenApps · Help &amp; Support</div>
+            <h1>CueFit User Guide</h1>
+            <p>Your workout, your rhythm. Learn how to build workouts, use spoken cues, track outdoor activity, connect
+                a compatible rowing machine, and review your progress.</p>
+            <div class="hero-pills"><span class="pill">Android</span><span class="pill">Voice workout
+                    tracker</span><span class="pill">Running · Walking · Rowing</span></div>
+        </div>
+    </section>
+    <main class="wrap page">
+        <aside class="sidebar">
+            <h2>In this guide</h2>
+            <nav>
+                <a href="#overview">Overview</a><a href="#first-workout">Start your first workout</a><a
+                    href="#workout-types">Workout types</a><a href="#custom-workouts">Create a custom workout</a><a
+                    href="#workout-settings">Workout settings</a><a href="#voice-cues">Voice cues &amp; tones</a><a
+                    href="#run-walk">Run / Walk intervals</a><a href="#gps">GPS tracking &amp; maps</a><a
+                    href="#rowing">Indoor rowing</a><a href="#during">During a workout</a><a href="#history">Workout
+                    history</a><a href="#summary-share">Summaries &amp; sharing</a><a href="#backup">Backup &amp;
+                    restore</a><a href="#app-settings">App settings</a><a href="#troubleshooting">Helpful tips</a>
+            </nav>
+        </aside>
+        <div class="content">
+            <div class="intro-card"><strong>About CueFit</strong>
+                <p>CueFit is a voice workout tracker with built-in and custom workouts. It can speak workout updates so
+                    you can stay focused instead of continually checking your phone. Depending on the workout, CueFit
+                    can track time, distance, pace, steps, route information, and indoor rowing metrics.</p>
+                <p>This guide describes features present in the supplied CueFit source code. Some screens and available
+                    statistics depend on the workout type, device permissions, GPS availability, and whether a
+                    compatible FTMS rowing machine is connected.</p>
+            </div>
+
+            <section class="guide-section" id="overview">
+                <div class="section-kicker">01 · Getting oriented</div>
+                <h2>Overview</h2>
+                <p>The home screen is the starting point for choosing a workout, opening your workout history, and
+                    accessing app settings. CueFit includes several built-in workout types and lets you create your own
+                    workouts.</p>
+                <div class="feature-grid">
+                    <div class="feature"><b>Distance</b><span>Set a target distance to complete.</span></div>
+                    <div class="feature"><b>Time</b><span>Set a time limit for your workout.</span></div>
+                    <div class="feature"><b>Run / Walk</b><span>Alternate running and walking intervals toward a time or
+                            distance goal.</span></div>
+                    <div class="feature"><b>General</b><span>Track continuously until you choose to stop.</span></div>
+                    <div class="feature"><b>Rowing</b><span>Use stroke-rate (SPM) intervals for indoor rowing.</span>
+                    </div>
+                    <div class="feature"><b>Custom Intervals</b><span>Create a repeating sequence of time- or
+                            distance-based intervals.</span></div>
+                </div>
+                <!-- <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">▣</span><strong>Screenshot placeholder: CueFit home screen</strong>
+                            <p>Show the built-in workout choices, custom workout area, history access, and settings
+                                entry point.</p><code>guide-home-screen.png</code>
+                        </div>
+                    </div>
+                    <div class="shot-caption">Suggested capture: the main CueFit screen, with no dialog open.</div>
+                </div> -->
+                <div class="screenshot">
+                    <img src="../images/guide-cuefit-home-screen.png"
+                        alt="CheckNotes main screen showing categories, search, notes, and checklists"
+                        style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+                </div>
+            </section>
+
+            <section class="guide-section" id="first-workout">
+                <div class="section-kicker">02 · Quick start</div>
+                <h2>Start your first workout</h2>
+                <ol class="steps">
+                    <li>Open CueFit and choose a workout type, such as Distance, Time, Run/Walk, General, or Rowing.
+                    </li>
+                    <li>Review the workout's goal and settings. For interval workouts, review or edit the interval
+                        sequence before starting.</li>
+                    <li>Grant the permissions requested for that activity. Outdoor GPS workouts may need location and
+                        activity-recognition access. Rowing uses Bluetooth/Nearby Devices permissions and activity
+                        recognition.</li>
+                    <li>Tap the start control. If a countdown is configured, CueFit begins after the countdown finishes.
+                    </li>
+                    <li>Follow the on-screen workout information and spoken cues. Use the available pause, resume, or
+                        stop controls when needed.</li>
+                    <li>When you finish, follow the prompts to complete the workout and save its results to Workout
+                        History.</li>
+                </ol>
+                <div class="note"><b>Tip:</b> Check the selected workout's settings before starting. CueFit stores
+                    settings with individual workouts, so two workout types can use different cue and tracking
+                    preferences.</div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">▶</span><strong>Screenshot placeholder: Workout ready / start
+                                screen</strong>
+                            <p>Show a selected workout before starting, including its goal and start control.</p>
+                            <code>guide-workout-ready.png</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="workout-types">
+                <div class="section-kicker">03 · Choose an activity</div>
+                <h2>Workout types</h2>
+                <h3>Distance</h3>
+                <p>Choose a target distance. CueFit tracks your progress toward that goal. Depending on your settings,
+                    spoken distance cues can announce progress and other selected workout details.</p>
+                <h3>Time</h3>
+                <p>Choose a time target. CueFit tracks elapsed workout time and can provide periodic time-based spoken
+                    updates.</p>
+                <h3>Run / Walk</h3>
+                <p>Alternate running and walking segments. You can configure the sequence and select a time- or
+                    distance-based goal, or use an ongoing interval workout where supported by the workout
+                    configuration.</p>
+                <h3>General</h3>
+                <p>Use General when you want to track a continuous workout without setting a distance or time target.
+                    Stop the workout when you are finished.</p>
+                <h3>Rowing</h3>
+                <p>Connect to a compatible Bluetooth FTMS rowing machine and use stroke-rate intervals to guide your
+                    session. CueFit can record rowing information supplied by the connected machine, including strokes
+                    and stroke rate (SPM), when available.</p>
+                <h3>Custom Intervals</h3>
+                <p>Create a repeating sequence of two or more time- or distance-based intervals. This can be used for
+                    routines beyond the built-in Run/Walk and Rowing workout formats.</p>
+            </section>
+
+            <section class="guide-section" id="custom-workouts">
+                <div class="section-kicker">04 · Make it yours</div>
+                <h2>Create and manage custom workouts</h2>
+                <p>Use the workout creation controls on the home screen to add a custom workout. Choose the workout
+                    format, give it a name, and configure its goal or interval sequence. Custom workouts appear in the
+                    custom workout list so you can select them again later.</p>
+                <p>When editing a workout, CueFit provides per-workout settings for goals, cue behavior, voice,
+                    measurement units, and other options. The available fields depend on the workout type.</p>
+                <ul>
+                    <li>Use a clear name that helps identify the routine.</li>
+                    <li>Set the target distance or duration where applicable.</li>
+                    <li>For interval workouts, use Edit Intervals to configure the sequence.</li>
+                    <li>Revisit the workout's settings whenever you want to adjust its behavior.</li>
+                </ul>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">＋</span><strong>Screenshot placeholder: Custom workout
+                                list</strong>
+                            <p>Show built-in workouts and the custom workout section, including the create-workout
+                                action.</p><code>guide-custom-workouts.png</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">☷</span><strong>Screenshot placeholder: Workout Composer</strong>
+                            <p>Show the custom workout editor and its interval configuration area.</p>
+                            <code>guide-workout-composer.png</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="workout-settings">
+                <div class="section-kicker">05 · Configure a workout</div>
+                <h2>Workout settings</h2>
+                <p>Each workout can have its own settings. Open the workout's edit/settings screen to review the options
+                    available for that workout.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Setting</th>
+                            <th>What it controls</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Goal</td>
+                            <td>Default target distance or time, where applicable.</td>
+                        </tr>
+                        <tr>
+                            <td>Countdown delay</td>
+                            <td>The delay before the workout begins.</td>
+                        </tr>
+                        <tr>
+                            <td>Measurement</td>
+                            <td>Distance units such as miles or kilometers.</td>
+                        </tr>
+                        <tr>
+                            <td>Voice</td>
+                            <td>The text-to-speech voice used for that workout.</td>
+                        </tr>
+                        <tr>
+                            <td>Time cues</td>
+                            <td>Whether periodic time-based announcements are enabled, their interval, and which details
+                                are spoken.</td>
+                        </tr>
+                        <tr>
+                            <td>Distance cues</td>
+                            <td>Whether distance-based announcements are enabled, their interval, and which details are
+                                spoken.</td>
+                        </tr>
+                        <tr>
+                            <td>Cue notification tone</td>
+                            <td>Whether a tone accompanies cue announcements.</td>
+                        </tr>
+                        <tr>
+                            <td>Keep screen on</td>
+                            <td>Whether the display stays on during the workout.</td>
+                        </tr>
+                        <tr>
+                            <td>Auto-save</td>
+                            <td>Whether workout results are saved automatically when the workout finishes.</td>
+                        </tr>
+                        <tr>
+                            <td>Location tracking</td>
+                            <td>Whether location tracking is enabled for a GPS-capable workout.</td>
+                        </tr>
+                        <tr>
+                            <td>Cue overlays</td>
+                            <td>Whether interval cue overlays are displayed on supported workout screens.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">⚙</span><strong>Screenshot placeholder: Workout edit
+                                settings</strong>
+                            <p>Capture the settings screen, ideally showing goal, voice, cue intervals, and tracking
+                                options.</p><code>guide-workout-settings.png</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="voice-cues">
+                <div class="section-kicker">06 · Audio guidance</div>
+                <h2>Voice cues and notification tones</h2>
+                <p>CueFit uses your Android device's text-to-speech voices to announce workout information. You can
+                    select a voice for an individual workout, and the available voices depend on the speech engines and
+                    language data installed on your device.</p>
+                <h3>Time-based cues</h3>
+                <p>Enable time cues and choose how often they occur. You can select which information CueFit announces,
+                    including elapsed time, distance, average pace, and steps where those values apply.</p>
+                <h3>Distance-based cues</h3>
+                <p>Enable distance cues and choose the distance interval. Available announcement details include
+                    distance, time, average pace, and steps. Run/Walk workouts also have separate run- and walk-distance
+                    cue options.</p>
+                <h3>Choose and test a voice</h3>
+                <ol>
+                    <li>Open the settings for the workout you want to customize.</li>
+                    <li>Open the voice selection control.</li>
+                    <li>Choose an available device voice. Use the play/sample control when available to hear it.</li>
+                    <li>Save the selection and return to the workout.</li>
+                </ol>
+                <p>You can also configure whether cue tones play and whether end-of-workout statistics are spoken.</p>
+                <div class="note"><b>Important:</b> The voice list is provided by Android's text-to-speech service. If a
+                    preferred language or voice is missing, check the text-to-speech engine and voice data installed in
+                    Android settings.</div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">🔊</span><strong>Screenshot placeholder: Voice selection</strong>
+                            <p>Show the voice list, selected voice, and sample-play control.</p>
+                            <code>guide-voice-selection.png</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">◖))</span><strong>Screenshot placeholder: Cue
+                                configuration</strong>
+                            <p>Show time cues, distance cues, intervals, and selectable spoken statistics.</p>
+                            <code>guide-voice-cues.png</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="run-walk">
+                <div class="section-kicker">07 · Interval training</div>
+                <h2>Run / Walk intervals</h2>
+                <p>Run/Walk workouts alternate between running and walking segments. Configure the duration or distance
+                    for each segment and choose the workout goal type available for your routine.</p>
+                <ol>
+                    <li>Choose Run/Walk from the home screen.</li>
+                    <li>Open Edit Intervals.</li>
+                    <li>Review the run and walk segments and adjust their values.</li>
+                    <li>Choose whether the workout begins with a walk or run if that option is available in the workout
+                        settings.</li>
+                    <li>Save the interval setup and start the workout.</li>
+                </ol>
+                <p>During the workout, CueFit displays the current and upcoming interval information. Cue announcements
+                    can identify segment changes and provide configured time or distance updates.</p>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">⇄</span><strong>Screenshot placeholder: Run/Walk interval
+                                editor</strong>
+                            <p>Show the interval list with run and walk segments and their configured values.</p>
+                            <code>guide-run-walk-intervals.png</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">🏃</span><strong>Screenshot placeholder: Active Run/Walk
+                                workout</strong>
+                            <p>Show the active segment, upcoming segment, and workout stats or cue overlay.</p>
+                            <code>guide-run-walk-active.png</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="gps">
+                <div class="section-kicker">08 · Outdoor tracking</div>
+                <h2>GPS tracking and route maps</h2>
+                <p>For outdoor workouts with location tracking enabled, CueFit uses the phone's location to measure
+                    distance and record route points. The workout screen displays live workout information, and the
+                    recorded route can be viewed on a map.</p>
+                <h3>Location permissions</h3>
+                <p>Allow the location access requested by Android when you use GPS tracking. CueFit also uses
+                    activity-recognition access for workout tracking. The exact permission prompts depend on your
+                    Android version and the workout features you use.</p>
+                <h3>GPS update frequency</h3>
+                <p>The Advanced Settings area includes GPS Update Frequency. This setting controls how often location
+                    updates are requested. More frequent updates can provide a more detailed route, but may use more
+                    battery.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Option</th>
+                            <th>Location update interval</th>
+                            <th>Minimum distance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Battery Saving</td>
+                            <td>5 seconds</td>
+                            <td>5 meters</td>
+                        </tr>
+                        <tr>
+                            <td>Balanced</td>
+                            <td>3 seconds</td>
+                            <td>3 meters</td>
+                        </tr>
+                        <tr>
+                            <td>Detailed</td>
+                            <td>2 seconds</td>
+                            <td>2 meters</td>
+                        </tr>
+                        <tr>
+                            <td>Frequent</td>
+                            <td>1 second</td>
+                            <td>1 meter</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Viewing the route</h3>
+                <p>Open a saved GPS workout in Workout History and choose the map/route view. The route is drawn on the
+                    map, with start and finish markers. Available map styles include Streets, Satellite, Terrain, and
+                    Hybrid. Map labels can also be toggled.</p>
+                <div class="note"><b>Map availability:</b> The route line can still be displayed when map tiles are
+                    unavailable, but the background map may not load without a network connection. CueFit indicates when
+                    it is displaying the route in offline mode.</div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">⌖</span><strong>Screenshot placeholder: Active GPS workout</strong>
+                            <p>Show the live workout screen with distance, duration, pace, steps, and route/map if
+                                displayed in this view.</p><code>guide-gps-workout.png</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">🗺</span><strong>Screenshot placeholder: Recorded route
+                                map</strong>
+                            <p>Show a saved route with start/finish markers and map-style controls.</p>
+                            <code>guide-route-map.png</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="rowing">
+                <div class="section-kicker">09 · Indoor rowing</div>
+                <h2>Connect a Bluetooth rowing machine</h2>
+                <p>CueFit supports compatible rowing machines that communicate using the Bluetooth Fitness Machine
+                    Service (FTMS). A machine must expose the relevant FTMS rowing information for CueFit to receive it.
+                </p>
+                <h3>Connect and begin</h3>
+                <ol>
+                    <li>Turn on the rowing machine and keep it close to your phone.</li>
+                    <li>Choose Rowing in CueFit.</li>
+                    <li>Allow the Bluetooth/Nearby Devices permissions requested by Android, as well as
+                        activity-recognition permission if prompted.</li>
+                    <li>Use the rowing connection/scan control to search for a compatible machine.</li>
+                    <li>Select the machine when it appears and wait for the connection to complete.</li>
+                    <li>Review the rowing interval setup, then start your workout.</li>
+                </ol>
+                <h3>Rowing intervals and stats</h3>
+                <p>Rowing workouts use stroke-rate intervals, measured in strokes per minute (SPM). CueFit can display
+                    and save rowing data supplied by the connected machine, including total strokes and average SPM when
+                    available. The exact statistics depend on the FTMS data reported by the machine.</p>
+                <div class="note warning"><b>Compatibility note:</b> Bluetooth support alone does not guarantee
+                    compatibility. The rowing machine must provide the supported FTMS service and data. Some machines or
+                    companion apps may display distance or other values that are not transmitted to third-party FTMS
+                    apps.</div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">⌁</span><strong>Screenshot placeholder: Rowing machine scan /
+                                connection</strong>
+                            <p>Show the available machine list or the connected-machine state.</p>
+                            <code>guide-rowing-connection.png</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">🚣</span><strong>Screenshot placeholder: Active rowing
+                                workout</strong>
+                            <p>Show the rowing workout screen with current SPM, interval target, elapsed time, and
+                                available machine stats.</p><code>guide-rowing-active.png</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">✓</span><strong>Screenshot placeholder: Rowing workout
+                                summary</strong>
+                            <p>Show total time, total strokes, average SPM, and completed intervals.</p>
+                            <code>guide-rowing-summary.png</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="during">
+                <div class="section-kicker">10 · Workout controls</div>
+                <h2>During a workout</h2>
+                <p>The active workout screen presents the information relevant to the selected workout. GPS-based
+                    workouts can show distance, elapsed time, average pace, steps, and other available statistics.
+                    Run/Walk and custom interval workouts can also show current and upcoming interval details. Rowing
+                    displays the rowing metrics available from the connected machine.</p>
+                <p>Use the on-screen controls to manage the workout. Depending on the workout type and state, you can
+                    pause, resume, restart, or stop. When you finish, CueFit may ask whether you want to save the
+                    workout results to Workout History.</p>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">⏱</span><strong>Screenshot placeholder: Active workout
+                                controls</strong>
+                            <p>Capture a representative active workout screen with its main stats and workout controls
+                                visible.</p><code>guide-active-workout-controls.png</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="history">
+                <div class="section-kicker">11 · Your activity record</div>
+                <h2>Workout History</h2>
+                <p>Open Workout History from the home screen to review saved workouts. The history screen provides
+                    date-range filters and summary information for the workouts included in the selected range.</p>
+                <p>Available time filters include Today, This Week, Last Week, This Month, Last Month, This Year, Last
+                    Year, and All-Time. The summary can total workout count, duration, distance, steps, and calories.
+                    When rowing workouts are included, rowing totals such as strokes and average SPM can also be shown.
+                </p>
+                <p>You can open an individual workout to review its details, including its route map when GPS route data
+                    was recorded. History entries can be deleted. The history screen also provides filter controls for
+                    narrowing the displayed workouts.</p>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">▤</span><strong>Screenshot placeholder: Workout History
+                                list</strong>
+                            <p>Show the history filter, summary card, and several saved workout entries.</p>
+                            <code>guide-workout-history.png</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">▦</span><strong>Screenshot placeholder: History filters</strong>
+                            <p>Show the date-range choices and any available workout filters.</p>
+                            <code>guide-history-filters.png</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="summary-share">
+                <div class="section-kicker">12 · Review and share</div>
+                <h2>Workout summaries and sharing</h2>
+                <p>After a workout, CueFit can show a summary of the recorded results. Depending on the activity, this
+                    can include total duration, distance, average pace, calories, steps, run/walk distance breakdowns,
+                    total rowing strokes, and average SPM.</p>
+                <p>The Share Workout feature creates a shareable workout summary. The preview allows you to review the
+                    information before sharing. For GPS workouts, the map can be included or excluded in the share
+                    preview where available.</p>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">↗</span><strong>Screenshot placeholder: Workout summary and share
+                                preview</strong>
+                            <p>Show a completed workout summary and the share preview, ideally including the map on one
+                                example.</p><code>guide-workout-share.png</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="backup">
+                <div class="section-kicker">13 · Protect your data</div>
+                <h2>Backup and restore</h2>
+                <p>CueFit can export your custom workouts and workout history to a local backup file. Open the app
+                    settings and choose Backup &amp; Restore.</p>
+                <h3>Create a backup</h3>
+                <ol>
+                    <li>Open Settings, then Backup &amp; Restore.</li>
+                    <li>Choose Create New Backup.</li>
+                    <li>Choose where to save the backup file when Android displays the file picker.</li>
+                    <li>Keep the file somewhere safe, such as a location you control outside the phone.</li>
+                </ol>
+                <h3>Restore from a backup</h3>
+                <ol>
+                    <li>Open Backup &amp; Restore and choose Restore from File.</li>
+                    <li>Select the CueFit backup file.</li>
+                    <li>Review the confirmation warning before proceeding.</li>
+                    <li>Confirm the restore to replace the current workouts and workout history with the contents of the
+                        selected backup.</li>
+                </ol>
+                <div class="note warning"><b>Important:</b> Restoring a backup replaces the current custom workouts and
+                    workout history. Any workouts or history created since that backup may be overwritten. Keep a recent
+                    backup before restoring.</div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">☁</span><strong>Screenshot placeholder: Backup &amp; Restore
+                                screen</strong>
+                            <p>Show the last backup date and the Create New Backup / Restore from File actions.</p>
+                            <code>guide-backup-restore.png</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="app-settings">
+                <div class="section-kicker">14 · App preferences</div>
+                <h2>App settings</h2>
+                <p>The main settings area includes general preferences and advanced maintenance options.</p>
+                <ul>
+                    <li><b>24-Hour Time:</b> use 24-hour time instead of AM/PM.</li>
+                    <li><b>GPS Update Frequency:</b> choose the location update level for GPS tracking.</li>
+                    <li><b>Delete All Workout History:</b> permanently remove recorded workout history.</li>
+                    <li><b>Clear Application:</b> delete custom workouts and workout history.</li>
+                    <li><b>Reset Application:</b> reset custom workouts, history, and app preferences to their initial
+                        defaults.</li>
+                    <li><b>Backup &amp; Restore:</b> export or restore workouts and history.</li>
+                    <li><b>Privacy Policy / About:</b> review app information and privacy details.</li>
+                </ul>
+                <div class="note warning"><b>Use destructive options carefully.</b> Clear Application, Reset
+                    Application, and Delete All Workout History remove data. Create a backup first if you may want to
+                    keep your workouts or history.</div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">⚙</span><strong>Screenshot placeholder: Main app settings</strong>
+                            <p>Show the settings list, including Advanced Settings and Backup &amp; Restore.</p>
+                            <code>guide-app-settings.png</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="guide-section" id="troubleshooting">
+                <div class="section-kicker">15 · Helpful tips</div>
+                <h2>Helpful tips and troubleshooting</h2>
+                <h3>Voice cues are not audible</h3>
+                <ul>
+                    <li>Check that cues are enabled in the settings for the selected workout.</li>
+                    <li>Check the device media volume and text-to-speech settings.</li>
+                    <li>Confirm that the selected voice and language are installed and available on the device.</li>
+                    <li>Check whether the selected cue interval and spoken details are configured as intended.</li>
+                </ul>
+                <h3>GPS route or distance is missing</h3>
+                <ul>
+                    <li>Confirm location permission is granted and location services are enabled.</li>
+                    <li>Confirm Location Tracking is enabled for the selected workout.</li>
+                    <li>Allow the phone time to obtain a GPS fix, particularly before starting in an area with
+                        obstructed sky view.</li>
+                    <li>Review GPS Update Frequency if you want to adjust route detail or battery use.</li>
+                </ul>
+                <h3>Rowing machine does not appear</h3>
+                <ul>
+                    <li>Confirm the machine is on and advertising its Bluetooth FTMS service.</li>
+                    <li>Grant Nearby Devices/Bluetooth permissions when Android requests them.</li>
+                    <li>Move the phone closer to the machine and try scanning again.</li>
+                    <li>Check the machine documentation for FTMS compatibility. A proprietary connection used by a
+                        manufacturer's own app may not be available to CueFit.</li>
+                </ul>
+                <h3>My route map has no map background</h3>
+                <p>The recorded route line may still be visible even when map tiles cannot load. Check your network
+                    connection and reopen the map when online.</p>
+                <h3>My workout is not in History</h3>
+                <p>Confirm that the workout was saved when prompted, or check whether Auto-save is enabled in that
+                    workout's settings.</p>
+            </section>
+            <div class="intro-card"><strong>Need more help?</strong>
+                <p>For CueFit support, visit the <a href="https://keenappshq.com">KeenApps website</a>. When reporting
+                    an issue, include your Android version, phone model, workout type, and a brief description of what
+                    happened. Do not include private location data or other sensitive information.</p>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="wrap footer-inner"><span><strong>KeenApps</strong> · Simple apps. Thoughtfully built.</span><span>©
+                2026 KeenApps</span><a href="../index.html">Back to KeenApps ↑</a></div>
+    </footer>
+</body>
+
+</html>
