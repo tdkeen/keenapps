@@ -21,7 +21,10 @@ a{color:inherit}
   text-decoration-color: #cbd5cf;
   text-underline-offset: 3px;
 }
-
+.app-resource-links {
+    display: flex;
+    gap: 16px;
+}
 .privacy-link:hover {
   color: #276b57;
 }
