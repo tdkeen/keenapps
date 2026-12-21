@@ -307,298 +307,287 @@
 
 
             </section>
-        <section class="guide-section" id="gps">
-            <div class="section-kicker">08 · Outdoor tracking</div>
-            <h2>GPS tracking and route maps</h2>
-            <p>For outdoor workouts with location tracking enabled, CueFit uses the phone's location to measure
-                distance and record route points. The workout screen displays live workout information, and the
-                recorded route can be viewed on a map.</p>
-            <h3>Location permissions</h3>
-            <p>Allow the location access requested by Android when you use GPS tracking. CueFit also uses
-                activity-recognition access for workout tracking. The exact permission prompts depend on your
-                Android version and the workout features you use.</p>
-            <h3>GPS update frequency</h3>
-            <p>The Advanced Settings area includes GPS Update Frequency. This setting controls how often location
-                updates are requested. More frequent updates can provide a more detailed route, but may use more
-                battery.</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Option</th>
-                        <th>Location update interval</th>
-                        <th>Minimum distance</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Battery Saving</td>
-                        <td>5 seconds</td>
-                        <td>5 meters</td>
-                    </tr>
-                    <tr>
-                        <td>Balanced</td>
-                        <td>3 seconds</td>
-                        <td>3 meters</td>
-                    </tr>
-                    <tr>
-                        <td>Detailed</td>
-                        <td>2 seconds</td>
-                        <td>2 meters</td>
-                    </tr>
-                    <tr>
-                        <td>Frequent</td>
-                        <td>1 second</td>
-                        <td>1 meter</td>
-                    </tr>
-                </tbody>
-            </table>
-            <h3>Viewing the route</h3>
-            <p>Open a saved GPS workout in Workout History and choose the map/route view. The route is drawn on the
-                map, with start and finish markers. Available map styles include Streets, Satellite, Terrain, and
-                Hybrid. Map labels can also be toggled.</p>
-            <div class="callout tip"><b>Map availability:</b> The route line can still be displayed when map tiles
-                are unavailable, but the background map may not load without a network connection. CueFit indicates
-                when it is displaying the route in offline mode.</div>
-            <div class="shot">
-                <div class="shot-frame">
-                    <div><span class="shot-icon">⌖</span><strong>Screenshot placeholder: Active GPS workout</strong>
-                        <p>Show the live workout screen with distance, duration, pace, steps, and route/map if
-                            displayed in this view.</p><code>guide-gps-workout.png</code>
-                    </div>
-                </div>
-            </div>
-            <div class="shot">
-                <div class="shot-frame">
-                    <div><span class="shot-icon">🗺</span><strong>Screenshot placeholder: Recorded route
-                            map</strong>
-                        <p>Show a saved route with start/finish markers and map-style controls.</p>
-                        <code>guide-route-map.png</code>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="guide-section" id="rowing">
-            <div class="section-kicker">09 · Indoor rowing</div>
-            <h2>Connect a Bluetooth rowing machine</h2>
-            <p>CueFit supports compatible rowing machines that communicate using the Bluetooth Fitness Machine
-                Service (FTMS). A machine must expose the relevant FTMS rowing information for CueFit to receive it.
-            </p>
-            <h3>Connect and begin</h3>
-            <ol>
-                <li>Turn on the rowing machine and keep it close to your phone.</li>
-                <li>Choose Rowing in CueFit.</li>
-                <li>Allow the Bluetooth/Nearby Devices permissions requested by Android, as well as
-                    activity-recognition permission if prompted.</li>
-                <li>Use the rowing connection/scan control to search for a compatible machine.</li>
-                <li>Select the machine when it appears and wait for the connection to complete.</li>
-                <li>Review the rowing interval setup, then start your workout.</li>
-            </ol>
-            <h3>Rowing intervals and stats</h3>
-            <p>Rowing workouts use stroke-rate intervals, measured in strokes per minute (SPM). CueFit can display
-                and save rowing data supplied by the connected machine, including total strokes and average SPM when
-                available. The exact statistics depend on the FTMS data reported by the machine.</p>
-            <div class="callout warning"><b>Compatibility note:</b> Bluetooth support alone does not guarantee
-                compatibility. The rowing machine must provide the supported FTMS service and data. Some machines or
-                companion apps may display distance or other values that are not transmitted to third-party FTMS
-                apps.</div>
-            <!-- <div class="shot">
-                <div class="shot-frame">
-                    <div><span class="shot-icon">⌁</span><strong>Screenshot placeholder: Rowing machine scan /
-                            connection</strong>
-                        <p>Show the available machine list or the connected-machine state.</p>
-                        <code>guide-rowing-connection.png</code>
-                    </div>
-                </div>
-            </div> -->
-            <div class="screenshot">
-                <img src="../images/cuefit/guide-rowing-connection.png"
-                    alt=">Show the available machine list or the connected-machine state."
-                    style="width:100%; max-width:600px; height:auto; border-radius:12px;">
-            </div>
+            <section class="guide-section" id="gps">
+                <div class="section-kicker">08 · Outdoor tracking</div>
+                <h2>GPS tracking and route maps</h2>
+                <p>For outdoor workouts with location tracking enabled, CueFit uses the phone's location to measure
+                    distance and record route points. The workout screen displays live workout information, and the
+                    recorded route can be viewed on a map.</p>
+                <h3>Location permissions</h3>
+                <p>Allow the location access requested by Android when you use GPS tracking. CueFit also uses
+                    activity-recognition access for workout tracking. The exact permission prompts depend on your
+                    Android version and the workout features you use.</p>
+                <h3>GPS update frequency</h3>
+                <p>The Advanced Settings area includes GPS Update Frequency. This setting controls how often location
+                    updates are requested. More frequent updates can provide a more detailed route, but may use more
+                    battery.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Option</th>
+                            <th>Location update interval</th>
+                            <th>Minimum distance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Battery Saving</td>
+                            <td>5 seconds</td>
+                            <td>5 meters</td>
+                        </tr>
+                        <tr>
+                            <td>Balanced</td>
+                            <td>3 seconds</td>
+                            <td>3 meters</td>
+                        </tr>
+                        <tr>
+                            <td>Detailed</td>
+                            <td>2 seconds</td>
+                            <td>2 meters</td>
+                        </tr>
+                        <tr>
+                            <td>Frequent</td>
+                            <td>1 second</td>
+                            <td>1 meter</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3>Viewing the route</h3>
+                <p>Open a saved GPS workout in Workout History and choose the map/route view. The route is drawn on the
+                    map, with start and finish markers. Available map styles include Streets, Satellite, Terrain, and
+                    Hybrid. Map labels can also be toggled.</p>
+                <div class="callout tip"><b>Map availability:</b> The route line can still be displayed when map tiles
+                    are unavailable, but the background map may not load without a network connection. CueFit indicates
+                    when it is displaying the route in offline mode.</div>
 
-            <div class="screenshot">
-                <img src="../images/cuefit/guide-rowing-intervals.png"
-                    alt=">Rowing workout interval setup showing the stroke-rate intervals and their configured values."
-                    style="width:100%; max-width:600px; height:auto; border-radius:12px;">
-            </div>
+                <div class="screenshot">
+                    <img src="../images/cuefit/guide-cuefit-active-workout.png"
+                        alt=">Active GPS workout screen showing distance, duration, pace, steps, and other available statistics."
+                        style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+                </div>
 
-            <div class="screenshot">
-                <img src="../images/cuefit/guide-rowing-sample.png"
-                    alt=">Active rowing workout sample screen showing current SPM, interval target, elapsed time."
-                    style="width:100%; max-width:600px; height:auto; border-radius:12px;">
-            </div>
+                <div class="screenshot">
+                    <img src="../images/cuefit/guide-cuefit-workout-summary.png"
+                        alt=">Workout summary screen showing total duration, distance, average pace, calories, steps, and other available statistics."
+                        style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+                </div>
 
-        </section>
-        <section class="guide-section" id="during">
-            <div class="section-kicker">10 · Workout controls</div>
-            <h2>During a workout</h2>
-            <p>The active workout screen presents the information relevant to the selected workout. GPS-based
-                workouts can show distance, elapsed time, average pace, steps, and other available statistics.
-                Run/Walk and custom interval workouts can also show current and upcoming interval details. Rowing
-                displays the rowing metrics available from the connected machine.</p>
-            <p>Use the on-screen controls to manage the workout. Depending on the workout type and state, you can
-                pause, resume, restart, or stop. When you finish, CueFit may ask whether you want to save the
-                workout results to Workout History.</p>
-            <div class="shot">
-                <div class="shot-frame">
-                    <div><span class="shot-icon">⏱</span><strong>Screenshot placeholder: Active workout
-                            controls</strong>
-                        <p>Capture a representative active workout screen with its main stats and workout controls
-                            visible.</p><code>guide-active-workout-controls.png</code>
+
+
+            </section>
+            <section class="guide-section" id="rowing">
+                <div class="section-kicker">09 · Indoor rowing</div>
+                <h2>Connect a Bluetooth rowing machine</h2>
+                <p>CueFit supports compatible rowing machines that communicate using the Bluetooth Fitness Machine
+                    Service (FTMS). A machine must expose the relevant FTMS rowing information for CueFit to receive it.
+                </p>
+                <h3>Connect and begin</h3>
+                <ol>
+                    <li>Turn on the rowing machine and keep it close to your phone.</li>
+                    <li>Choose Rowing in CueFit.</li>
+                    <li>Allow the Bluetooth/Nearby Devices permissions requested by Android, as well as
+                        activity-recognition permission if prompted.</li>
+                    <li>Use the rowing connection/scan control to search for a compatible machine.</li>
+                    <li>Select the machine when it appears and wait for the connection to complete.</li>
+                    <li>Review the rowing interval setup, then start your workout.</li>
+                </ol>
+                <h3>Rowing intervals and stats</h3>
+                <p>Rowing workouts use stroke-rate intervals, measured in strokes per minute (SPM). CueFit can display
+                    and save rowing data supplied by the connected machine, including total strokes and average SPM when
+                    available. The exact statistics depend on the FTMS data reported by the machine.</p>
+                <div class="callout warning"><b>Compatibility note:</b> Bluetooth support alone does not guarantee
+                    compatibility. The rowing machine must provide the supported FTMS service and data. Some machines or
+                    companion apps may display distance or other values that are not transmitted to third-party FTMS
+                    apps.</div>
+
+                <div class="screenshot">
+                    <img src="../images/cuefit/guide-rowing-connection.png"
+                        alt=">Show the available machine list or the connected-machine state."
+                        style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+                </div>
+
+                <div class="screenshot">
+                    <img src="../images/cuefit/guide-rowing-intervals.png"
+                        alt=">Rowing workout interval setup showing the stroke-rate intervals and their configured values."
+                        style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+                </div>
+
+                <div class="screenshot">
+                    <img src="../images/cuefit/guide-rowing-sample.png"
+                        alt=">Active rowing workout sample screen showing current SPM, interval target, elapsed time."
+                        style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+                </div>
+
+            </section>
+            <section class="guide-section" id="during">
+                <div class="section-kicker">10 · Workout controls</div>
+                <h2>During a workout</h2>
+                <p>The active workout screen presents the information relevant to the selected workout. GPS-based
+                    workouts can show distance, elapsed time, average pace, steps, and other available statistics.
+                    Run/Walk and custom interval workouts can also show current and upcoming interval details. Rowing
+                    displays the rowing metrics available from the connected machine.</p>
+                <p>Use the on-screen controls to manage the workout. Depending on the workout type and state, you can
+                    pause, resume, restart, or stop. When you finish, CueFit may ask whether you want to save the
+                    workout results to Workout History.</p>
+
+
+                <div class="screenshot">
+                    <img src="../images/cuefit/guide-cuefit-active-workout-controls.png"
+                        alt=">Active workout screen showing the available controls for pausing, resuming, and stopping the workout."
+                        style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+                </div>
+
+            </section>
+            <section class="guide-section" id="history">
+                <div class="section-kicker">11 · Your activity record</div>
+                <h2>Workout History</h2>
+                <p>Open Workout History from the home screen to review saved workouts. The history screen provides
+                    date-range filters and summary information for the workouts included in the selected range.</p>
+                <p>Available time filters include Today, This Week, Last Week, This Month, Last Month, This Year, Last
+                    Year, and All-Time. The summary can total workout count, duration, distance, steps, and calories.
+                    When rowing workouts are included, rowing totals such as strokes and average SPM can also be shown.
+                </p>
+                <p>You can open an individual workout to review its details, including its route map when GPS route data
+                    was recorded. History entries can be deleted. The history screen also provides filter controls for
+                    narrowing the displayed workouts.</p>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">▤</span><strong>Screenshot placeholder: Workout History
+                                list</strong>
+                            <p>Show the history filter, summary card, and several saved workout entries.</p>
+                            <code>guide-workout-history.png</code>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
-        <section class="guide-section" id="history">
-            <div class="section-kicker">11 · Your activity record</div>
-            <h2>Workout History</h2>
-            <p>Open Workout History from the home screen to review saved workouts. The history screen provides
-                date-range filters and summary information for the workouts included in the selected range.</p>
-            <p>Available time filters include Today, This Week, Last Week, This Month, Last Month, This Year, Last
-                Year, and All-Time. The summary can total workout count, duration, distance, steps, and calories.
-                When rowing workouts are included, rowing totals such as strokes and average SPM can also be shown.
-            </p>
-            <p>You can open an individual workout to review its details, including its route map when GPS route data
-                was recorded. History entries can be deleted. The history screen also provides filter controls for
-                narrowing the displayed workouts.</p>
-            <div class="shot">
-                <div class="shot-frame">
-                    <div><span class="shot-icon">▤</span><strong>Screenshot placeholder: Workout History
-                            list</strong>
-                        <p>Show the history filter, summary card, and several saved workout entries.</p>
-                        <code>guide-workout-history.png</code>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">▦</span><strong>Screenshot placeholder: History filters</strong>
+                            <p>Show the date-range choices and any available workout filters.</p>
+                            <code>guide-history-filters.png</code>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="shot">
-                <div class="shot-frame">
-                    <div><span class="shot-icon">▦</span><strong>Screenshot placeholder: History filters</strong>
-                        <p>Show the date-range choices and any available workout filters.</p>
-                        <code>guide-history-filters.png</code>
+            </section>
+            <section class="guide-section" id="summary-share">
+                <div class="section-kicker">12 · Review and share</div>
+                <h2>Workout summaries and sharing</h2>
+                <p>After a workout, CueFit can show a summary of the recorded results. Depending on the activity, this
+                    can include total duration, distance, average pace, calories, steps, run/walk distance breakdowns,
+                    total rowing strokes, and average SPM.</p>
+                <p>The Share Workout feature creates a shareable workout summary. The preview allows you to review the
+                    information before sharing. For GPS workouts, the map can be included or excluded in the share
+                    preview where available.</p>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">↗</span><strong>Screenshot placeholder: Workout summary and share
+                                preview</strong>
+                            <p>Show a completed workout summary and the share preview, ideally including the map on one
+                                example.</p><code>guide-workout-share.png</code>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
-        <section class="guide-section" id="summary-share">
-            <div class="section-kicker">12 · Review and share</div>
-            <h2>Workout summaries and sharing</h2>
-            <p>After a workout, CueFit can show a summary of the recorded results. Depending on the activity, this
-                can include total duration, distance, average pace, calories, steps, run/walk distance breakdowns,
-                total rowing strokes, and average SPM.</p>
-            <p>The Share Workout feature creates a shareable workout summary. The preview allows you to review the
-                information before sharing. For GPS workouts, the map can be included or excluded in the share
-                preview where available.</p>
-            <div class="shot">
-                <div class="shot-frame">
-                    <div><span class="shot-icon">↗</span><strong>Screenshot placeholder: Workout summary and share
-                            preview</strong>
-                        <p>Show a completed workout summary and the share preview, ideally including the map on one
-                            example.</p><code>guide-workout-share.png</code>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="guide-section" id="backup">
-            <div class="section-kicker">13 · Protect your data</div>
-            <h2>Backup and restore</h2>
-            <p>CueFit can export your custom workouts and workout history to a local backup file. Open the app
-                settings and choose Backup &amp; Restore.</p>
-            <h3>Create a backup</h3>
-            <ol>
-                <li>Open Settings, then Backup &amp; Restore.</li>
-                <li>Choose Create New Backup.</li>
-                <li>Choose where to save the backup file when Android displays the file picker.</li>
-                <li>Keep the file somewhere safe, such as a location you control outside the phone.</li>
-            </ol>
-            <h3>Restore from a backup</h3>
-            <ol>
-                <li>Open Backup &amp; Restore and choose Restore from File.</li>
-                <li>Select the CueFit backup file.</li>
-                <li>Review the confirmation warning before proceeding.</li>
-                <li>Confirm the restore to replace the current workouts and workout history with the contents of the
-                    selected backup.</li>
-            </ol>
-            <div class="callout warning"><b>Important:</b> Restoring a backup replaces the current custom workouts
-                and workout history. Any workouts or history created since that backup may be overwritten. Keep a
-                recent backup before restoring.</div>
+            </section>
+            <section class="guide-section" id="backup">
+                <div class="section-kicker">13 · Protect your data</div>
+                <h2>Backup and restore</h2>
+                <p>CueFit can export your custom workouts and workout history to a local backup file. Open the app
+                    settings and choose Backup &amp; Restore.</p>
+                <h3>Create a backup</h3>
+                <ol>
+                    <li>Open Settings, then Backup &amp; Restore.</li>
+                    <li>Choose Create New Backup.</li>
+                    <li>Choose where to save the backup file when Android displays the file picker.</li>
+                    <li>Keep the file somewhere safe, such as a location you control outside the phone.</li>
+                </ol>
+                <h3>Restore from a backup</h3>
+                <ol>
+                    <li>Open Backup &amp; Restore and choose Restore from File.</li>
+                    <li>Select the CueFit backup file.</li>
+                    <li>Review the confirmation warning before proceeding.</li>
+                    <li>Confirm the restore to replace the current workouts and workout history with the contents of the
+                        selected backup.</li>
+                </ol>
+                <div class="callout warning"><b>Important:</b> Restoring a backup replaces the current custom workouts
+                    and workout history. Any workouts or history created since that backup may be overwritten. Keep a
+                    recent backup before restoring.</div>
 
-            <div class="screenshot">
-                <img src="../images/cuefit/guide-cuefit-backup-restore-dialog.png"
-                    alt=">Backup & Restore dialog showing the Create Backup and Restore from File options."
-                    style="width:100%; max-width:600px; height:auto; border-radius:12px;">
-            </div>
+                <div class="screenshot">
+                    <img src="../images/cuefit/guide-cuefit-backup-restore-dialog.png"
+                        alt=">Backup & Restore dialog showing the Create Backup and Restore from File options."
+                        style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+                </div>
 
-            <div class="screenshot">
-                <img src="../images/cuefit/guide-cuefit-restore-warning.png"
-                    alt=">Restore confirmation warning dialog showing the consequences of restoring a backup."
-                    style="width:100%; max-width:600px; height:auto; border-radius:12px;">
-            </div>
+                <div class="screenshot">
+                    <img src="../images/cuefit/guide-cuefit-restore-warning.png"
+                        alt=">Restore confirmation warning dialog showing the consequences of restoring a backup."
+                        style="width:100%; max-width:600px; height:auto; border-radius:12px;">
+                </div>
 
-        </section>
-        <section class="guide-section" id="app-settings">
-            <div class="section-kicker">14 · App preferences</div>
-            <h2>App settings</h2>
-            <p>The main settings area includes general preferences and advanced maintenance options.</p>
-            <ul>
-                <li><b>24-Hour Time:</b> use 24-hour time instead of AM/PM.</li>
-                <li><b>GPS Update Frequency:</b> choose the location update level for GPS tracking.</li>
-                <li><b>Delete All Workout History:</b> permanently remove recorded workout history.</li>
-                <li><b>Clear Application:</b> delete custom workouts and workout history.</li>
-                <li><b>Reset Application:</b> reset custom workouts, history, and app preferences to their initial
-                    defaults.</li>
-                <li><b>Backup &amp; Restore:</b> export or restore workouts and history.</li>
-                <li><b>Privacy Policy / About:</b> review app information and privacy details.</li>
-            </ul>
-            <div class="callout warning"><b>Use destructive options carefully.</b> Clear Application, Reset
-                Application, and Delete All Workout History remove data. Create a backup first if you may want to
-                keep your workouts or history.</div>
-            <div class="shot">
-                <div class="shot-frame">
-                    <div><span class="shot-icon">⚙</span><strong>Screenshot placeholder: Main app settings</strong>
-                        <p>Show the settings list, including Advanced Settings and Backup &amp; Restore.</p>
-                        <code>guide-app-settings.png</code>
+            </section>
+            <section class="guide-section" id="app-settings">
+                <div class="section-kicker">14 · App preferences</div>
+                <h2>App settings</h2>
+                <p>The main settings area includes general preferences and advanced maintenance options.</p>
+                <ul>
+                    <li><b>24-Hour Time:</b> use 24-hour time instead of AM/PM.</li>
+                    <li><b>GPS Update Frequency:</b> choose the location update level for GPS tracking.</li>
+                    <li><b>Delete All Workout History:</b> permanently remove recorded workout history.</li>
+                    <li><b>Clear Application:</b> delete custom workouts and workout history.</li>
+                    <li><b>Reset Application:</b> reset custom workouts, history, and app preferences to their initial
+                        defaults.</li>
+                    <li><b>Backup &amp; Restore:</b> export or restore workouts and history.</li>
+                    <li><b>Privacy Policy / About:</b> review app information and privacy details.</li>
+                </ul>
+                <div class="callout warning"><b>Use destructive options carefully.</b> Clear Application, Reset
+                    Application, and Delete All Workout History remove data. Create a backup first if you may want to
+                    keep your workouts or history.</div>
+                <div class="shot">
+                    <div class="shot-frame">
+                        <div><span class="shot-icon">⚙</span><strong>Screenshot placeholder: Main app settings</strong>
+                            <p>Show the settings list, including Advanced Settings and Backup &amp; Restore.</p>
+                            <code>guide-app-settings.png</code>
+                        </div>
                     </div>
                 </div>
+            </section>
+            <section class="guide-section" id="troubleshooting">
+                <div class="section-kicker">15 · Helpful tips</div>
+                <h2>Helpful tips and troubleshooting</h2>
+                <h3>Voice cues are not audible</h3>
+                <ul>
+                    <li>Check that cues are enabled in the settings for the selected workout.</li>
+                    <li>Check the device media volume and text-to-speech settings.</li>
+                    <li>Confirm that the selected voice and language are installed and available on the device.</li>
+                    <li>Check whether the selected cue interval and spoken details are configured as intended.</li>
+                </ul>
+                <h3>GPS route or distance is missing</h3>
+                <ul>
+                    <li>Confirm location permission is granted and location services are enabled.</li>
+                    <li>Confirm Location Tracking is enabled for the selected workout.</li>
+                    <li>Allow the phone time to obtain a GPS fix, particularly before starting in an area with
+                        obstructed sky view.</li>
+                    <li>Review GPS Update Frequency if you want to adjust route detail or battery use.</li>
+                </ul>
+                <h3>Rowing machine does not appear</h3>
+                <ul>
+                    <li>Confirm the machine is on and advertising its Bluetooth FTMS service.</li>
+                    <li>Grant Nearby Devices/Bluetooth permissions when Android requests them.</li>
+                    <li>Move the phone closer to the machine and try scanning again.</li>
+                    <li>Check the machine documentation for FTMS compatibility. A proprietary connection used by a
+                        manufacturer's own app may not be available to CueFit.</li>
+                </ul>
+                <h3>My route map has no map background</h3>
+                <p>The recorded route line may still be visible even when map tiles cannot load. Check your network
+                    connection and reopen the map when online.</p>
+                <h3>My workout is not in History</h3>
+                <p>Confirm that the workout was saved when prompted, or check whether Auto-save is enabled in that
+                    workout's settings.</p>
+            </section>
+            <div class="intro-card"><strong>Need more help?</strong>
+                <p>For CueFit support, visit the <a href="https://keenappshq.com">KeenApps website</a>. When reporting
+                    an issue, include your Android version, phone model, workout type, and a brief description of what
+                    happened. Do not include private location data or other sensitive information.</p>
             </div>
-        </section>
-        <section class="guide-section" id="troubleshooting">
-            <div class="section-kicker">15 · Helpful tips</div>
-            <h2>Helpful tips and troubleshooting</h2>
-            <h3>Voice cues are not audible</h3>
-            <ul>
-                <li>Check that cues are enabled in the settings for the selected workout.</li>
-                <li>Check the device media volume and text-to-speech settings.</li>
-                <li>Confirm that the selected voice and language are installed and available on the device.</li>
-                <li>Check whether the selected cue interval and spoken details are configured as intended.</li>
-            </ul>
-            <h3>GPS route or distance is missing</h3>
-            <ul>
-                <li>Confirm location permission is granted and location services are enabled.</li>
-                <li>Confirm Location Tracking is enabled for the selected workout.</li>
-                <li>Allow the phone time to obtain a GPS fix, particularly before starting in an area with
-                    obstructed sky view.</li>
-                <li>Review GPS Update Frequency if you want to adjust route detail or battery use.</li>
-            </ul>
-            <h3>Rowing machine does not appear</h3>
-            <ul>
-                <li>Confirm the machine is on and advertising its Bluetooth FTMS service.</li>
-                <li>Grant Nearby Devices/Bluetooth permissions when Android requests them.</li>
-                <li>Move the phone closer to the machine and try scanning again.</li>
-                <li>Check the machine documentation for FTMS compatibility. A proprietary connection used by a
-                    manufacturer's own app may not be available to CueFit.</li>
-            </ul>
-            <h3>My route map has no map background</h3>
-            <p>The recorded route line may still be visible even when map tiles cannot load. Check your network
-                connection and reopen the map when online.</p>
-            <h3>My workout is not in History</h3>
-            <p>Confirm that the workout was saved when prompted, or check whether Auto-save is enabled in that
-                workout's settings.</p>
-        </section>
-        <div class="intro-card"><strong>Need more help?</strong>
-            <p>For CueFit support, visit the <a href="https://keenappshq.com">KeenApps website</a>. When reporting
-                an issue, include your Android version, phone model, workout type, and a brief description of what
-                happened. Do not include private location data or other sensitive information.</p>
-        </div>
         </div>
     </main>
     <footer class="footer"><strong>KeenApps</strong> · Simple apps. Thoughtfully built.   <a href="../index.html">Back
